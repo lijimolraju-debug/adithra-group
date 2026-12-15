@@ -103,6 +103,10 @@
 
         try {
             const formData = new FormData(form);
+            // Use the visitor's subject (or chosen service) as the email subject line
+            const topic = (formData.get('subject_line') || formData.get('service') || '').trim();
+            if (topic) formData.set('subject', 'Website enquiry: ' + topic);
+
             const response = await fetch(endpoint, {
                 method: 'POST',
                 body: formData,
